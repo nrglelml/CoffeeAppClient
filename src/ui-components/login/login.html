@@ -1,20 +1,23 @@
+<main class="login-page">
+  <div class="login-card">
+    <h1 class="brand">KOPPEE <small>Admin</small></h1>
 
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+      <label for="username">Kullanıcı Adı</label>
+      <input type="text" id="username" name="userName" class="form-control mb-3" autocomplete="userName"
+        [(ngModel)]="userLogin.userName" required />
 
-<div class="container col-6 text-center">
-<h3>Giriş Formu</h3>
+      <label for="password">Şifre</label>
+      <input type="password" id="password" name="password" class="form-control mb-3" autocomplete="current-password"
+        [(ngModel)]="userLogin.password" required />
 
-<form class="mt-4" (submit)="login()">
-  <label>Kullanıcı Adı veya Email</label>
-  <input type="text" name="userNameOrEmail" class="form-control mb-3" [(ngModel)]="userLogin.userNameOrEmail" required="">
-  <label>Şifre</label>
-  <input type="password" name="password" class="form-control mb-3" [(ngModel)]="userLogin.password" required="">
+      @if (errorMessage()) {
+      <p class="text-danger" role="alert">{{ errorMessage() }}</p>
+      }
 
-  @if(errorMessage){
- <span class="text-danger mb-3" >{{errorMessage}}</span>
-  }
-  <button class="btn btn-outline-dark">Giriş Yap</button>
-</form>
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="loginForm.invalid">Giriş Yap</button>
+    </form>
 
-</div>
-
-
+    <a class="back" routerLink="/">Siteye dön</a>
+  </div>
+</main>

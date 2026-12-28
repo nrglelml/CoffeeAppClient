@@ -1,0 +1,35 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+  background: #33211d;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: #fffbf2;
+  border-radius: 6px;
+}
+
+.brand {
+  margin-bottom: 24px;
+  color: #33211d;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.brand small {
+  color: #8a5a22;
+  font-size: 18px;
+}
+
+.back {
+  display: block;
+  margin-top: 16px;
+  color: #33211d;
+  text-align: center;
+}

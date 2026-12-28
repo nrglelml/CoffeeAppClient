@@ -1,4 +1,4 @@
 export interface LoginResponse{
   token:string;
-  expireTime;
+  expireTime:string;
 }

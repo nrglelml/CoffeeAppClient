@@ -1,0 +1,133 @@
+.admin {
+  display: flex;
+  min-height: 100vh;
+  background: #fffbf2;
+}
+
+/* Yan menü */
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex: 0 0 250px;
+  height: 100vh;
+  padding: 20px 12px;
+  overflow-y: auto;
+  background: #33211d;
+}
+
+.brand {
+  display: block;
+  padding: 0 12px 8px;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand small {
+  color: #da9f5b;
+  font-size: 15px;
+}
+
+.group-title {
+  margin: 18px 12px 6px;
+  color: #da9f5b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.menu-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: #e9dfd6;
+  text-decoration: none;
+}
+
+.menu-link i {
+  margin-right: 10px;
+}
+
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.menu-link.active {
+  background: #da9f5b;
+  color: #33211d;
+  font-weight: 500;
+}
+
+/* Sağ taraf */
+.main {
+  flex: 1;
+  min-width: 0;
+  /* geniş tablolar sayfayı taşırmasın */
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eadfce;
+}
+
+.user {
+  margin-left: auto;
+  color: #33211d;
+  font-weight: 500;
+}
+
+.content {
+  margin: 24px;
+  padding: 24px;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #eadfce;
+  border-radius: 6px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Tablet ve telefon: menü soldan açılır */
+@media (max-width: 991px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    z-index: 1040;
+    width: 250px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.2s, visibility 0.2s;
+  }
+
+  .sidebar.open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .topbar {
+    padding: 12px;
+  }
+
+  .content {
+    margin: 12px;
+    padding: 16px;
+  }
+}

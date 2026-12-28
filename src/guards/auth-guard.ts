@@ -9,11 +9,9 @@ export const authGuard: CanActivateFn = (route, state) => {
 
 
 
-  if(authService.isLoggedIn()){
+  if (authService.isAdmin()) {
     return true;
   }
 
-
-  return router.navigate(["/login"])
-
+  return router.createUrlTree(['/login']);
 };

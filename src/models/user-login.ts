@@ -1,4 +1,4 @@
 export interface UserLogin{
-  userNameOrEmail:string;
+  userName:string;
   password:string;
 }

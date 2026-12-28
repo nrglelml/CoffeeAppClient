@@ -17,20 +17,23 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'menu', component: Menu },
-      { path: 'login', component: Login },
+     
     ],
   },
-
+  { path: 'login', component: Login },
   //Admin Routes
 
   {
     path: 'admin',
     component: AdminLayout,
+    canActivate: [authGuard],
     canActivateChild: [authGuard],
     children: [
+       { path: '', redirectTo: 'categories', pathMatch: 'full' },
       { path: 'categories', component: CategoryList },
       { path: 'categories/create', component: CategoryCreate },
       { path: 'categories/update', component: CategoryUpdate },
+      { path: '**', redirectTo: 'categories' },
     ],
   },
 ];

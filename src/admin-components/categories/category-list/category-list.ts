@@ -1,7 +1,9 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Category } from '../../../models/category';
 import { CategoryService } from '../../../services/category-service';
-import {  Component, inject } from '@angular/core';
-import {  RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { getErrorMessage } from '../../../utils/api-error';
 
 @Component({
   imports: [RouterLink],
@@ -12,7 +14,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class CategoryList {
 
 private categoryService = inject(CategoryService);
-
+private router = inject(Router);
 
 // categories:Category[];
 
@@ -27,18 +29,29 @@ private categoryService = inject(CategoryService);
 
 // }
 
-categories = toSignal(this.categoryService.getAll())
+categories = signal<Category[]>([]);
+  errorMessage = signal('');
 
+  ngOnInit(): void {
+    this.categoryService.getAll().subscribe({
+      next: (response) => this.categories.set(response),
+      error: (err: HttpErrorResponse) => this.errorMessage.set(getErrorMessage(err)),
+    });
+  }
 
-delete(id){
-  this.categoryService.delete(id).subscribe({
-    next: () => {
-      alert('Kategori Başarıyla Silindi');
-      window.location.reload();
-    },
-    error: (err)=> console.log(err)
-  })
-}
+  goToUpdate(item: Category): void {
+    this.router.navigate(['/admin/categories/update'], { state: { data: item } });
+  }
+
+ delete(item: Category): void {
+    if (!confirm(`"${item.name}" silinsin mi?`)) return;
+
+    this.errorMessage.set('');
+    this.categoryService.delete(item.id).subscribe({
+      next: () => this.categories.update((list) => list.filter((x) => x.id !== item.id)),
+      error: (err: HttpErrorResponse) => this.errorMessage.set(getErrorMessage(err)),
+    });
+  }
 
 
 

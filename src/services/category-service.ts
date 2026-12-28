@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Category } from '../models/category';
+import { Category, CreateCategory } from '../models/category';
 
 @Service()
 export class CategoryService {
@@ -15,7 +15,7 @@ getAll(){
  return this.http.get<Category[]>(this.baseUrl)
 }
 
-create(model:Category){
+create(model:CreateCategory){
   return this.http.post(this.baseUrl,model)
 }
 

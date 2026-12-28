@@ -1,11 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../../services/category-service';
-import { Category } from '../../../models/category';
-import { FormsModule } from '@angular/forms';
+import { getErrorMessage } from '../../../utils/api-error';
 
 @Component({
-  imports: [RouterLink,FormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-category-create',
   styleUrl: './category-create.css',
   templateUrl: './category-create.html',
@@ -14,21 +15,21 @@ export class CategoryCreate {
 
   private categoryService = inject(CategoryService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  category= {}as Category;
+errorMessage = signal('');
 
+  createForm = this.fb.group({
+    name: ['', [Validators.required, Validators.maxLength(50)]],
+  });
 
+  create():void{
+    this.errorMessage.set('');
 
-  create(){
-    this.categoryService.create(this.category).subscribe({
-        complete: ()=>{
-          this.router.navigate(['/admin/categories']);
-        },
-        error: (err) => {
-          console.log(err);
-          
-        }
-    })
+     this.categoryService.create(this.createForm.getRawValue()).subscribe({
+      next: () => this.router.navigate(['/admin/categories']),
+      error: (err: HttpErrorResponse) => this.errorMessage.set(getErrorMessage(err)),
+    });
   }
 
 }

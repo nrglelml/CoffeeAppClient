@@ -1,14 +1,15 @@
-<h3>Yeni Kategori Oluştur</h3>
+<h3 class="mb-3">Yeni Kategori</h3>
 
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
 
+<form [formGroup]="createForm" (ngSubmit)="create()">
+  <div class="form-group">
+    <label for="name">Kategori Adı</label>
+    <input type="text" id="name" class="form-control" formControlName="name" maxlength="50" />
+  </div>
 
-<form (submit)="create()">
-  <label>Kategori Adı</label>
-  <input type="text" name="name" [(ngModel)]="category.name" class="form-control" required>
-  <br>
-  <button class="btn btn-outline-dark">Kaydet</button>
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="createForm.invalid">Kaydet</button>
+  <a routerLink="/admin/categories" class="btn btn-outline-secondary">İptal</a>
 </form>
-
-<a routerLink="/admin/categories" class="btn btn-secondary offset-2">İptal</a>
-
-

@@ -1,12 +1,15 @@
-<h3>Kategori Güncelle</h3>
+<h3 class="mb-3">Kategori Güncelle</h3>
 
-<form (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="category.id">
-  <label>Kategori Adı</label>
-  <input type="text" name="name" [(ngModel)]="category.name" class="form-control" required>
-  <br>
-  <button type="submit" class="btn btn-outline-dark">Güncelle</button>
-  <a routerLink="/admin/categories" class="btn btn-secondary offset-2">İptal</a>
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="name">Kategori Adı</label>
+    <input type="text" id="name" class="form-control" formControlName="name" maxlength="50" />
+  </div>
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/categories" class="btn btn-outline-secondary">İptal</a>
 </form>
-
-

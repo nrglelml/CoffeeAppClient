@@ -20,6 +20,9 @@ import { ServiceUpdate } from '../admin-components/services/service-update/servi
 import { TestimonialCreate } from '../admin-components/testimonials/testimonial-create/testimonial-create';
 import { TestimonialUpdate } from '../admin-components/testimonials/testimonial-update/testimonial-update';
 import { TestimonialList } from '../admin-components/testimonials/testimonial-list/testimonial-list';
+import { OfferUpdate } from '../admin-components/offers/offer-update/offer-update';
+import { OfferCreate } from '../admin-components/offers/offer-create/offer-create';
+import { OfferList } from '../admin-components/offers/offer-list/offer-list';
 
 export const routes: Routes = [
   //UI Routes
@@ -50,7 +53,7 @@ export const routes: Routes = [
       { path: 'products/create', component: ProductCreate },
       { path: 'products/update', component: ProductUpdate },
 
-       { path: 'banners', component: BannerList },
+      { path: 'banners', component: BannerList },
       { path: 'banners/create', component: BannerCreate },
       { path: 'banners/update', component: BannerUpdate },
 
@@ -61,6 +64,10 @@ export const routes: Routes = [
       { path: 'testimonials', component: TestimonialList },
       { path: 'testimonials/create', component: TestimonialCreate },
       { path: 'testimonials/update', component: TestimonialUpdate },
+
+      { path: 'offers', component: OfferList },
+      { path: 'offers/create', component: OfferCreate },
+      { path: 'offers/update', component: OfferUpdate },
       { path: '**', redirectTo: 'categories' },
     ],
   },

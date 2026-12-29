@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="m-0">Kampanyalar</h3>
+  <a routerLink="create" class="btn btn-primary">Yeni Kampanya</a>
+</div>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Yeri</th>
+      <th>İndirim</th>
+      <th>Başlık</th>
+      <th>Açıklama</th>
+      <th class="text-right">İşlemler</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of offers(); track item.id) {
+    <tr>
+      <td class="align-middle">{{ $index + 1 }}</td>
+      <td class="align-middle">{{ item.type === 'Sunday' ? 'Pazar kampanyası' : 'Rezervasyon alanı' }}</td>
+      <td class="align-middle">{{ item.discountText }}</td>
+      <td class="align-middle">{{ item.title }}</td>
+      <td class="align-middle">{{ item.description }}</td>
+      <td class="align-middle text-right text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary mr-2" (click)="goToUpdate(item)">Güncelle</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete(item)">Sil</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="6" class="text-center">Henüz kampanya yok.</td>
+    </tr>
+    }
+  </tbody>
+</table>

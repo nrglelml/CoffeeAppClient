@@ -1,0 +1,51 @@
+<h3 class="mb-3">Kampanya Güncelle</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="type">Sitede Nerede Görünecek</label>
+    <select id="type" class="custom-select" formControlName="type">
+      <option value="" disabled>Yer seçin</option>
+      <option value="Sunday">Pazar kampanyası (ana sayfa)</option>
+      <option value="Reservation">Rezervasyon alanı</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="discountText">İndirim Metni</label>
+    <input type="text" id="discountText" class="form-control" formControlName="discountText" maxlength="50" />
+  </div>
+
+  <div class="form-group">
+    <label for="title">Başlık</label>
+    <input type="text" id="title" class="form-control" formControlName="title" maxlength="150" />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Açıklama</label>
+    <textarea id="description" class="form-control" formControlName="description" rows="3" maxlength="500"></textarea>
+  </div>
+
+  @if (updateForm.controls.type.value === 'Reservation') {
+  <div class="form-group">
+    <label for="feature1">1. Madde (isteğe bağlı)</label>
+    <input type="text" id="feature1" class="form-control" formControlName="feature1" maxlength="200" />
+  </div>
+
+  <div class="form-group">
+    <label for="feature2">2. Madde (isteğe bağlı)</label>
+    <input type="text" id="feature2" class="form-control" formControlName="feature2" maxlength="200" />
+  </div>
+
+  <div class="form-group">
+    <label for="feature3">3. Madde (isteğe bağlı)</label>
+    <input type="text" id="feature3" class="form-control" formControlName="feature3" maxlength="200" />
+  </div>
+  }
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/offers" class="btn btn-outline-secondary">İptal</a>
+</form>

@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="m-0">Yorumlar</h3>
+  <a routerLink="create" class="btn btn-primary">Yeni Yorum</a>
+</div>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Görsel</th>
+      <th>Müşteri</th>
+      <th>Meslek</th>
+      <th>Yorum</th>
+      <th class="text-right">İşlemler</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of testimonials(); track item.id) {
+    <tr>
+      <td class="align-middle">{{ $index + 1 }}</td>
+      <td><img [src]="item.imageUrl" [alt]="item.clientName" width="50" height="50" class="rounded-circle" /></td>
+      <td class="align-middle">{{ item.clientName }}</td>
+      <td class="align-middle">{{ item.profession || '-' }}</td>
+      <td class="align-middle">{{ item.comment }}</td>
+      <td class="align-middle text-right text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary mr-2" (click)="goToUpdate(item)">Güncelle</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete(item)">Sil</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="6" class="text-center">Henüz yorum yok.</td>
+    </tr>
+    }
+  </tbody>
+</table>

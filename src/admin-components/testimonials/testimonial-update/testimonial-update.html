@@ -1,0 +1,28 @@
+<h3 class="mb-3">Yorum Güncelle</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="clientName">Müşteri Adı</label>
+    <input type="text" id="clientName" class="form-control" formControlName="clientName" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="profession">Meslek (isteğe bağlı)</label>
+    <input type="text" id="profession" class="form-control" formControlName="profession" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="comment">Yorum</label>
+    <textarea id="comment" class="form-control" formControlName="comment" rows="4" maxlength="500"></textarea>
+  </div>
+
+  <app-image-upload [imageUrl]="updateForm.controls.imageUrl.value"
+    (uploaded)="updateForm.patchValue({ imageUrl: $event })" />
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/testimonials" class="btn btn-outline-secondary">İptal</a>
+</form>

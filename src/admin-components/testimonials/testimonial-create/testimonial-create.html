@@ -1,0 +1,28 @@
+<h3 class="mb-3">Yeni Yorum</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="createForm" (ngSubmit)="create()">
+  <div class="form-group">
+    <label for="clientName">Müşteri Adı</label>
+    <input type="text" id="clientName" class="form-control" formControlName="clientName" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="profession">Meslek (isteğe bağlı)</label>
+    <input type="text" id="profession" class="form-control" formControlName="profession" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="comment">Yorum</label>
+    <textarea id="comment" class="form-control" formControlName="comment" rows="4" maxlength="500"></textarea>
+  </div>
+
+  <app-image-upload [imageUrl]="createForm.controls.imageUrl.value"
+    (uploaded)="createForm.patchValue({ imageUrl: $event })" />
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="createForm.invalid">Kaydet</button>
+  <a routerLink="/admin/testimonials" class="btn btn-outline-secondary">İptal</a>
+</form>

@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="m-0">Bannerlar</h3>
+  <a routerLink="create" class="btn btn-primary">Yeni Banner</a>
+</div>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Görsel</th>
+      <th>Alt Başlık</th>
+      <th>Başlık</th>
+      <th>Alt Metin</th>
+      <th class="text-right">İşlemler</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of banners(); track item.id) {
+    <tr>
+      <td class="align-middle">{{ $index + 1 }}</td>
+      <td><img [src]="item.imageUrl" [alt]="item.title" height="60" class="rounded" /></td>
+      <td class="align-middle">{{ item.subTitle }}</td>
+      <td class="align-middle">{{ item.title }}</td>
+      <td class="align-middle">{{ item.bottomText }}</td>
+      <td class="align-middle text-right text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary mr-2" (click)="goToUpdate(item)">Güncelle</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete(item)">Sil</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="6" class="text-center">Henüz banner yok.</td>
+    </tr>
+    }
+  </tbody>
+</table>

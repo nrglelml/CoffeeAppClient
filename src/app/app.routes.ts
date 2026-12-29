@@ -11,6 +11,9 @@ import { authGuard } from '../guards/auth-guard';
 import { ProductList } from '../admin-components/products/product-list/product-list';
 import { ProductCreate } from '../admin-components/products/product-create/product-create';
 import { ProductUpdate } from '../admin-components/products/product-update/product-update';
+import { BannerList } from '../admin-components/banners/banner-list/banner-list';
+import { BannerCreate } from '../admin-components/banners/banner-create/banner-create';
+import { BannerUpdate } from '../admin-components/banners/banner-update/banner-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -39,6 +42,9 @@ export const routes: Routes = [
       { path: 'products', component: ProductList },
       { path: 'products/create', component: ProductCreate },
       { path: 'products/update', component: ProductUpdate },
+       { path: 'banners', component: BannerList },
+      { path: 'banners/create', component: BannerCreate },
+      { path: 'banners/update', component: BannerUpdate },
       { path: '**', redirectTo: 'categories' },
     ],
   },

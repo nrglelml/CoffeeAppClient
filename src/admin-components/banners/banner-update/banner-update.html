@@ -1,0 +1,28 @@
+<h3 class="mb-3">Banner Güncelle</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="subTitle">Alt Başlık</label>
+    <input type="text" id="subTitle" class="form-control" formControlName="subTitle" maxlength="200" />
+  </div>
+
+  <div class="form-group">
+    <label for="title">Başlık</label>
+    <input type="text" id="title" class="form-control" formControlName="title" maxlength="150" />
+  </div>
+
+  <div class="form-group">
+    <label for="bottomText">Alt Metin</label>
+    <input type="text" id="bottomText" class="form-control" formControlName="bottomText" maxlength="200" />
+  </div>
+
+  <app-image-upload [imageUrl]="updateForm.controls.imageUrl.value"
+    (uploaded)="updateForm.patchValue({ imageUrl: $event })" />
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/banners" class="btn btn-outline-secondary">İptal</a>
+</form>

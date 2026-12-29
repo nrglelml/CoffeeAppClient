@@ -1,0 +1,18 @@
+<div class="form-group">
+  <label for="imageFile">Görsel</label>
+  <input type="file" id="imageFile" class="form-control-file" accept=".jpg,.jpeg,.png,.webp" [disabled]="uploading()"
+    (change)="onFileSelected($event)" />
+  <small class="form-text text-muted">JPG, PNG veya WEBP, en fazla 2 MB</small>
+
+  @if (uploading()) {
+  <p class="mt-2 mb-0">Yükleniyor...</p>
+  }
+
+  @if (errorMessage()) {
+  <p class="text-danger mt-2 mb-0" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (imageUrl()) {
+  <img [src]="imageUrl()" alt="Seçili görsel" height="120" class="mt-2 rounded" />
+  }
+</div>

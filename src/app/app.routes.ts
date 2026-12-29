@@ -8,6 +8,9 @@ import { CategoryCreate } from '../admin-components/categories/category-create/c
 import { CategoryUpdate } from '../admin-components/categories/category-update/category-update';
 import { Login } from '../ui-components/login/login';
 import { authGuard } from '../guards/auth-guard';
+import { ProductList } from '../admin-components/products/product-list/product-list';
+import { ProductCreate } from '../admin-components/products/product-create/product-create';
+import { ProductUpdate } from '../admin-components/products/product-update/product-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -17,7 +20,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'menu', component: Menu },
-     
+
     ],
   },
   { path: 'login', component: Login },
@@ -33,6 +36,9 @@ export const routes: Routes = [
       { path: 'categories', component: CategoryList },
       { path: 'categories/create', component: CategoryCreate },
       { path: 'categories/update', component: CategoryUpdate },
+      { path: 'products', component: ProductList },
+      { path: 'products/create', component: ProductCreate },
+      { path: 'products/update', component: ProductUpdate },
       { path: '**', redirectTo: 'categories' },
     ],
   },

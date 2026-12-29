@@ -1,0 +1,52 @@
+import { CategoryService } from './../../../services/category-service';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { ProductService } from '../../../services/product-service';
+import { Category } from '../../../models/category';
+import { HttpErrorResponse } from '@angular/common/http';
+import { getErrorMessage } from '../../../utils/api-error';
+import { ImageUpload } from '../../shared/image-upload/image-upload';
+
+@Component({
+  imports: [ReactiveFormsModule,RouterLink,ImageUpload],
+  selector: 'app-product-create',
+  styleUrl: './product-create.css',
+  templateUrl: './product-create.html',
+})
+export class ProductCreate implements OnInit{
+
+  private productService=inject(ProductService)
+  private categoryService=inject(CategoryService)
+  private router=inject(Router)
+  private fb=inject(NonNullableFormBuilder)
+
+  categories=signal<Category[]>([])
+  errorMessage=signal('')
+
+
+    createForm = this.fb.group({
+      name:['',[Validators.required,Validators.maxLength(100)]],
+      description:['',[Validators.required,Validators.maxLength(500)]],
+      price:[0,[Validators.required,Validators.min(0.01),Validators.max(100000)]],
+      imageUrl:['',Validators.required],
+      categoryId:[0,Validators.min(1)],
+    });
+
+    ngOnInit(): void {
+      this.categoryService.getAll().subscribe({
+        next:(response) => this.categories.set(response),
+        error:(err:HttpErrorResponse) =>this.errorMessage.set(getErrorMessage(err))
+      })
+    }
+    create():void{
+      this.errorMessage.set('')
+
+       this.productService.create(this.createForm.getRawValue()).subscribe({
+        next: ()=>this.router.navigate(['/admin/products']),
+        error:(err:HttpErrorResponse) =>this.errorMessage.set(getErrorMessage(err))
+
+       })
+
+    }
+}

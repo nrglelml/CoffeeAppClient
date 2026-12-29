@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet,RouterLinkActive],
   selector: 'app-admin-layout',
   styleUrl: './admin-layout.css',
   templateUrl: './admin-layout.html',
@@ -49,7 +49,7 @@ menuOpen = signal(false); // yalnızca mobilde kullanılır
       ],
     },
   ];
-  
+
 logout(){
   return this.authService.logout();
 }

@@ -1,0 +1,32 @@
+<h3 class="mb-3">Yeni Hizmet</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="createForm" (ngSubmit)="create()">
+  <div class="form-group">
+    <label for="title">Başlık</label>
+    <input type="text" id="title" class="form-control" formControlName="title" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Açıklama</label>
+    <textarea id="description" class="form-control" formControlName="description" rows="3" maxlength="500"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="icon">İkon</label>
+    <input type="text" id="icon" class="form-control" formControlName="icon" maxlength="100"
+      placeholder="fa fa-truck" />
+    @if (createForm.controls.icon.value; as icon) {
+    <p class="mt-2 mb-0">Önizleme: <i [class]="icon" aria-hidden="true"></i></p>
+    }
+  </div>
+
+  <app-image-upload [imageUrl]="createForm.controls.imageUrl.value"
+    (uploaded)="createForm.patchValue({ imageUrl: $event })" />
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="createForm.invalid">Kaydet</button>
+  <a routerLink="/admin/services" class="btn btn-outline-secondary">İptal</a>
+</form>

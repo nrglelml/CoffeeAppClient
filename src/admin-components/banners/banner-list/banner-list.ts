@@ -20,7 +20,7 @@ export class BannerList implements OnInit {
   errorMessage = signal('');
 
   ngOnInit(): void {
-    this.bannerService.getAll().subscribe({
+    this.bannerService.getAll().subscribe({  
       next: (response) => this.banners.set(response),
       error: (err: HttpErrorResponse) => this.errorMessage.set(getErrorMessage(err)),
     });

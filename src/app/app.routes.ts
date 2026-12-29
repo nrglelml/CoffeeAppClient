@@ -23,6 +23,9 @@ import { TestimonialList } from '../admin-components/testimonials/testimonial-li
 import { OfferUpdate } from '../admin-components/offers/offer-update/offer-update';
 import { OfferCreate } from '../admin-components/offers/offer-create/offer-create';
 import { OfferList } from '../admin-components/offers/offer-list/offer-list';
+import { SocialMediaList } from '../admin-components/social-media/social-media-list/social-media-list';
+import { SocialMediaCreate } from '../admin-components/social-media/social-media-create/social-media-create';
+import { SocialMediaUpdate } from '../admin-components/social-media/social-media-update/social-media-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -68,7 +71,11 @@ export const routes: Routes = [
       { path: 'offers', component: OfferList },
       { path: 'offers/create', component: OfferCreate },
       { path: 'offers/update', component: OfferUpdate },
-      { path: '**', redirectTo: 'categories' },
+
+      { path: 'social-medias', component: SocialMediaList },
+      { path: 'social-medias/create', component: SocialMediaCreate },
+      { path: 'social-medias/update', component: SocialMediaUpdate },
+     
     ],
   },
 ];

@@ -1,0 +1,33 @@
+<h3 class="mb-3">Yeni Sosyal Medya Hesabı</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="createForm" (ngSubmit)="create()">
+  <div class="form-group">
+    <label for="name">Ad</label>
+    <input type="text" id="name" class="form-control" formControlName="name" maxlength="50" placeholder="Instagram" />
+  </div>
+
+  <div class="form-group">
+    <label for="url">Bağlantı</label>
+    <input type="url" id="url" class="form-control" formControlName="url"
+      placeholder="https://www.instagram.com/koppee" />
+    @if (createForm.controls.url.touched && createForm.controls.url.invalid) {
+    <small class="text-danger">Bağlantı http:// veya https:// ile başlamalı.</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="icon">İkon</label>
+    <input type="text" id="icon" class="form-control" formControlName="icon" maxlength="100"
+      placeholder="fab fa-instagram" />
+    @if (createForm.controls.icon.value; as icon) {
+    <p class="mt-2 mb-0">Önizleme: <i [class]="icon" aria-hidden="true"></i></p>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="createForm.invalid">Kaydet</button>
+  <a routerLink="/admin/social-medias" class="btn btn-outline-secondary">İptal</a>
+</form>

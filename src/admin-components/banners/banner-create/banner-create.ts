@@ -13,7 +13,7 @@ import { getErrorMessage } from '../../../utils/api-error';
   templateUrl: './banner-create.html',
 })
 export class BannerCreate {
-  
+
   private bannerService=inject(BannerService)
   private router=inject(Router)
   private fb=inject(NonNullableFormBuilder)
@@ -35,7 +35,7 @@ export class BannerCreate {
        this.bannerService.create(this.createForm.getRawValue()).subscribe({
         next: ()=>this.router.navigate(['/admin/banners']),
         error:(err:HttpErrorResponse) =>this.errorMessage.set(getErrorMessage(err))
-
+ 
        })
 
     }

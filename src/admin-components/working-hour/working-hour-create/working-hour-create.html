@@ -1,0 +1,26 @@
+<h3 class="mb-3">Yeni Çalışma Saati</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="createForm" (ngSubmit)="create()">
+  <div class="form-group">
+    <label for="dayRange">Günler</label>
+    <input type="text" id="dayRange" class="form-control" formControlName="dayRange" maxlength="100"
+      placeholder="Monday - Friday" />
+  </div>
+
+  <div class="form-group">
+    <label for="openTime">Açılış Saati</label>
+    <input type="time" id="openTime" class="form-control" formControlName="openTime" />
+  </div>
+
+  <div class="form-group">
+    <label for="closeTime">Kapanış Saati</label>
+    <input type="time" id="closeTime" class="form-control" formControlName="closeTime" />
+  </div>
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="createForm.invalid">Kaydet</button>
+  <a routerLink="/admin/working-hours" class="btn btn-outline-secondary">İptal</a>
+</form>

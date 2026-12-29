@@ -26,6 +26,9 @@ import { OfferList } from '../admin-components/offers/offer-list/offer-list';
 import { SocialMediaList } from '../admin-components/social-media/social-media-list/social-media-list';
 import { SocialMediaCreate } from '../admin-components/social-media/social-media-create/social-media-create';
 import { SocialMediaUpdate } from '../admin-components/social-media/social-media-update/social-media-update';
+import { WorkingHourList } from '../admin-components/working-hour/working-hour-list/working-hour-list';
+import { WorkingHourCreate } from '../admin-components/working-hour/working-hour-create/working-hour-create';
+import { WorkingHourUpdate } from '../admin-components/working-hour/working-hour-update/working-hour-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -75,7 +78,10 @@ export const routes: Routes = [
       { path: 'social-medias', component: SocialMediaList },
       { path: 'social-medias/create', component: SocialMediaCreate },
       { path: 'social-medias/update', component: SocialMediaUpdate },
-     
+
+      { path: 'working-hours', component: WorkingHourList },
+      { path: 'working-hours/create', component: WorkingHourCreate },
+      { path: 'working-hours/update', component: WorkingHourUpdate },
     ],
   },
 ];

@@ -14,7 +14,7 @@ import { getErrorMessage } from '../../../utils/api-error';
   templateUrl: './banner-update.html',
 })
 export class BannerUpdate implements OnInit {
-  
+
 
 private bannerService = inject(BannerService);
 private router = inject(Router);

@@ -32,6 +32,9 @@ import { WorkingHourUpdate } from '../admin-components/working-hours/working-hou
 import { AboutList } from '../admin-components/abouts/about-list/about-list';
 import { AboutCreate } from '../admin-components/abouts/about-create/about-create';
 import { AboutUpdate } from '../admin-components/abouts/about-update/about-update';
+import { ContactInfoList } from '../admin-components/contact-infos/contact-info-list/contact-info-list';
+import { ContactInfoCreate } from '../admin-components/contact-infos/contact-info-create/contact-info-create';
+import { ContactInfoUpdate } from '../admin-components/contact-infos/contact-info-update/contact-info-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -89,6 +92,10 @@ export const routes: Routes = [
       { path: 'abouts', component: AboutList },
       { path: 'abouts/create', component: AboutCreate },
       { path: 'abouts/update', component: AboutUpdate },
+
+      { path: 'contact-infos', component: ContactInfoList },
+      { path: 'contact-infos/create', component: ContactInfoCreate },
+      { path: 'contact-infos/update', component: ContactInfoUpdate },
     ],
   },
 ];

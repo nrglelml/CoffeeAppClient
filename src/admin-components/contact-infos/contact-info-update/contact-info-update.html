@@ -1,0 +1,47 @@
+<h3 class="mb-3">İletişim Bilgisi Güncelle</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="address">Adres</label>
+    <input type="text" id="address" class="form-control" formControlName="address" maxlength="250"
+      placeholder="123 Street, New York, USA" />
+  </div>
+
+  <div class="form-group">
+    <label for="phone">Telefon</label>
+    <input type="tel" id="phone" class="form-control" formControlName="phone" maxlength="30"
+      placeholder="+012 345 67890" />
+  </div>
+
+  <div class="form-group">
+    <label for="email">E-posta</label>
+    <input type="email" id="email" class="form-control" formControlName="email" maxlength="256"
+      placeholder="info@example.com" />
+  </div>
+
+  <div class="form-group">
+    <label for="mapUrl">Google Harita Adresi</label>
+    <textarea id="mapUrl" class="form-control" formControlName="mapUrl" rows="3"
+      placeholder="https://www.google.com/maps/embed?pb=..."></textarea>
+    @if (updateForm.controls.mapUrl.touched && updateForm.controls.mapUrl.invalid) {
+    <small class="text-danger">Adres https://www.google.com/maps/embed? ile başlamalı.</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="followText">Footer "Follow Us" Metni</label>
+    <input type="text" id="followText" class="form-control" formControlName="followText" maxlength="300" />
+  </div>
+
+  <div class="form-group">
+    <label for="newsletterText">Footer "Newsletter" Metni</label>
+    <input type="text" id="newsletterText" class="form-control" formControlName="newsletterText" maxlength="300" />
+  </div>
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/contact-infos" class="btn btn-outline-secondary">İptal</a>
+</form>

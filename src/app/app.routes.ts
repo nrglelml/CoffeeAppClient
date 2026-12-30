@@ -45,6 +45,7 @@ import { Services } from '../ui-components/services/services';
 import { Reservation } from '../ui-components/reservation/reservation';
 import { Testimonial } from '../ui-components/testimonial/testimonial';
 import { Contact } from '../ui-components/contact/contact';
+import { ChangePassword } from '../admin-components/change-password/change-password';
 
 export const routes: Routes = [
   //UI Routes
@@ -120,6 +121,8 @@ export const routes: Routes = [
 
       { path: 'contact-messages', component: ContactMessageList },
       { path: 'contact-messages/detail', component: ContactMessageDetail },
+
+      { path: 'change-password', component: ChangePassword },
     ],
   },
   { path: '**', redirectTo: '' },

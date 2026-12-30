@@ -5,6 +5,7 @@ import { LoginResponse } from '../models/login-response';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs';
+import { ChangePasswordModel } from '../models/change-password';
 
 const NAME_CLAIM = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name';
 const ROLE_CLAIM = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
@@ -51,6 +52,10 @@ login(model:UserLogin){
   getUserName(): string {
     return this.getPayload()?.[NAME_CLAIM] ?? '';
   }
+
+  changePassword(model: ChangePasswordModel) {
+  return this.http.put(this.baseUrl + 'change-password', model);
+}
 
  private getPayload(): TokenPayload | null {
     const token = this.getToken();

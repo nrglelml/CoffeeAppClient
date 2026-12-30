@@ -1,0 +1,6 @@
+@media (min-width: 992px) {
+  .carousel {
+    min-height: 300px;
+    background: #33211d;
+  }
+}

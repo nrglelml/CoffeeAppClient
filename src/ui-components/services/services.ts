@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Service } from '../../models/service';
+import { ServiceService } from '../../services/service-service';
 
 @Component({
   imports: [],
@@ -6,4 +8,12 @@ import { Component } from '@angular/core';
   styleUrl: './services.css',
   templateUrl: './services.html',
 })
-export class Services {}
+export class Services implements OnInit {
+  private serviceService = inject(ServiceService);
+
+  services = signal<Service[]>([]);
+
+  ngOnInit(): void {
+    this.serviceService.getAll().subscribe((response) => this.services.set(response));
+  }
+}

@@ -25,7 +25,7 @@
       <td><img [src]="item.imageUrl" [alt]="item.name" width="50" height="50" class="rounded-circle" /></td>
       <td class="align-middle">{{ item.name }}</td>
       <td class="align-middle">{{ item.categoryName }}</td>
-      <td class="align-middle">{{ item.price | currency: 'USD' }}</td>
+      <td class="align-middle">{{ item.price | currency: 'TRY' : 'symbol-narrow' }}</td>
       <td class="align-middle text-right text-nowrap">
         <button type="button" class="btn btn-sm btn-outline-secondary mr-2" (click)="goToUpdate(item)">Güncelle</button>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete(item)">Sil</button>

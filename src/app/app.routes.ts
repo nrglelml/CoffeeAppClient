@@ -59,7 +59,7 @@ export const routes: Routes = [
     { path: 'reservation', component: Reservation, data: { pageTitle: 'Rezervasyon' } },
     { path: 'testimonials', component: Testimonial, data: { pageTitle: 'Yorumlar' } },
     { path: 'contact', component: Contact, data: { pageTitle: 'İletişim' } },
-    { path: '**', redirectTo: '' },
+
     ],
   },
   { path: 'login', component: Login },
@@ -122,4 +122,5 @@ export const routes: Routes = [
       { path: 'contact-messages/detail', component: ContactMessageDetail },
     ],
   },
+  { path: '**', redirectTo: '' },
 ];

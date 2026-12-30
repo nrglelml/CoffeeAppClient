@@ -1,0 +1,14 @@
+
+.form-control,
+.custom-select {
+  color: #fff;
+  color-scheme: dark;
+}
+
+.form-control::placeholder {
+  color: #cfc4bb;
+}
+
+.custom-select option {
+  background: #33211d;
+}

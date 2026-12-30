@@ -23,12 +23,15 @@ import { TestimonialList } from '../admin-components/testimonials/testimonial-li
 import { OfferUpdate } from '../admin-components/offers/offer-update/offer-update';
 import { OfferCreate } from '../admin-components/offers/offer-create/offer-create';
 import { OfferList } from '../admin-components/offers/offer-list/offer-list';
-import { SocialMediaList } from '../admin-components/social-media/social-media-list/social-media-list';
-import { SocialMediaCreate } from '../admin-components/social-media/social-media-create/social-media-create';
-import { SocialMediaUpdate } from '../admin-components/social-media/social-media-update/social-media-update';
-import { WorkingHourList } from '../admin-components/working-hour/working-hour-list/working-hour-list';
-import { WorkingHourCreate } from '../admin-components/working-hour/working-hour-create/working-hour-create';
-import { WorkingHourUpdate } from '../admin-components/working-hour/working-hour-update/working-hour-update';
+import { SocialMediaList } from '../admin-components/social-medias/social-media-list/social-media-list';
+import { SocialMediaCreate } from '../admin-components/social-medias/social-media-create/social-media-create';
+import { SocialMediaUpdate } from '../admin-components/social-medias/social-media-update/social-media-update';
+import { WorkingHourList } from '../admin-components/working-hours/working-hour-list/working-hour-list';
+import { WorkingHourCreate } from '../admin-components/working-hours/working-hour-create/working-hour-create';
+import { WorkingHourUpdate } from '../admin-components/working-hours/working-hour-update/working-hour-update';
+import { AboutList } from '../admin-components/abouts/about-list/about-list';
+import { AboutCreate } from '../admin-components/abouts/about-create/about-create';
+import { AboutUpdate } from '../admin-components/abouts/about-update/about-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -82,6 +85,10 @@ export const routes: Routes = [
       { path: 'working-hours', component: WorkingHourList },
       { path: 'working-hours/create', component: WorkingHourCreate },
       { path: 'working-hours/update', component: WorkingHourUpdate },
+
+      { path: 'abouts', component: AboutList },
+      { path: 'abouts/create', component: AboutCreate },
+      { path: 'abouts/update', component: AboutUpdate },
     ],
   },
 ];

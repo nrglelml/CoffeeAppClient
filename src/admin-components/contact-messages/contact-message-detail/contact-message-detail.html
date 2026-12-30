@@ -1,0 +1,18 @@
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+@if (contactMessage(); as message) {
+<h3>{{ message.subject }}</h3>
+<p class="text-muted">
+  {{ message.name }} (<a [href]="'mailto:' + message.email">{{ message.email }}</a>),
+  {{ message.createdAt | date: 'dd.MM.yyyy HH:mm' }}
+</p>
+
+<p class="message-content">{{ message.content }}</p>
+
+@if (message.isRead) {
+<button type="button" class="btn btn-outline-secondary mr-2" (click)="setRead(false)">Okunmadı Yap</button>
+}
+<a routerLink="/admin/contact-messages" class="btn btn-primary">Listeye Dön</a>
+}

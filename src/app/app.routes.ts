@@ -38,6 +38,8 @@ import { ContactInfoUpdate } from '../admin-components/contact-infos/contact-inf
 import { SubscriberList } from '../admin-components/subscribers/subscriber-list/subscriber-list';
 import { ReservationList } from '../admin-components/reservations/reservation-list/reservation-list';
 import { ReservationUpdate } from '../admin-components/reservations/reservation-update/reservation-update';
+import { ContactMessageList } from '../admin-components/contact-messages/contact-message-list/contact-message-list';
+import { ContactMessageDetail } from '../admin-components/contact-messages/contact-message-detail/contact-message-detail';
 
 export const routes: Routes = [
   //UI Routes
@@ -105,6 +107,9 @@ export const routes: Routes = [
 
       { path: 'reservations', component: ReservationList },
       { path: 'reservations/update', component: ReservationUpdate },
+
+      { path: 'contact-messages', component: ContactMessageList },
+      { path: 'contact-messages/detail', component: ContactMessageDetail },
     ],
   },
 ];

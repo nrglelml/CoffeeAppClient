@@ -40,6 +40,11 @@ import { ReservationList } from '../admin-components/reservations/reservation-li
 import { ReservationUpdate } from '../admin-components/reservations/reservation-update/reservation-update';
 import { ContactMessageList } from '../admin-components/contact-messages/contact-message-list/contact-message-list';
 import { ContactMessageDetail } from '../admin-components/contact-messages/contact-message-detail/contact-message-detail';
+import { About } from '../ui-components/about/about';
+import { Services } from '../ui-components/services/services';
+import { Reservation } from '../ui-components/reservation/reservation';
+import { Testimonial } from '../ui-components/testimonial/testimonial';
+import { Contact } from '../ui-components/contact/contact';
 
 export const routes: Routes = [
   //UI Routes
@@ -47,9 +52,14 @@ export const routes: Routes = [
     path: '',
     component: UiLayout,
     children: [
-      { path: '', component: Home },
-      { path: 'menu', component: Menu },
-
+    { path: '', component: Home },
+    { path: 'about', component: About, data: { pageTitle: 'Hakkımızda' } },
+    { path: 'services', component: Services, data: { pageTitle: 'Hizmetler' } },
+    { path: 'menu', component: Menu, data: { pageTitle: 'Menü' } },
+    { path: 'reservation', component: Reservation, data: { pageTitle: 'Rezervasyon' } },
+    { path: 'testimonials', component: Testimonial, data: { pageTitle: 'Yorumlar' } },
+    { path: 'contact', component: Contact, data: { pageTitle: 'İletişim' } },
+    { path: '**', redirectTo: '' },
     ],
   },
   { path: 'login', component: Login },

@@ -8,29 +8,21 @@ API projesi: [CoffeeAppServer](https://github.com/nrglelml/CoffeeAppServer)
 
 ### Site
 
-![Ana sayfa](<img width="%100" src="https://github.com/user-attachments/assets/c8bfc076-bce6-4a7b-90d8-3c0c19a905b7" />
-)
+![Ana sayfa](https://github.com/user-attachments/assets/c8bfc076-bce6-4a7b-90d8-3c0c19a905b7)
 
 | Menü | Rezervasyon |
 |---|---|
-| ![Menü](<img width="%100" src="https://github.com/user-attachments/assets/2df802f4-f587-48d1-b656-519c5b5ead10" />
-) | ![Rezervasyon](<img width="%100" src="https://github.com/user-attachments/assets/7ba7dc08-ba75-4137-93d2-ffa4ba339563" />
-) |
+| ![Menü](https://github.com/user-attachments/assets/2df802f4-f587-48d1-b656-519c5b5ead10) | ![Rezervasyon](https://github.com/user-attachments/assets/7ba7dc08-ba75-4137-93d2-ffa4ba339563) |
 
 ### Admin paneli
 
 | Giriş | Ürünler |
 |---|---|
-| ![Giriş](<img width="%100" src="https://github.com/user-attachments/assets/b617a287-fcdf-41d8-a736-c0b8bb2545bd" />
-) | ![Ürünler](<img width="%100" src="https://github.com/user-attachments/assets/8986a5c6-c7cb-446a-bb81-c016a80b73bd" />
-
-) |
+| ![Giriş](https://github.com/user-attachments/assets/b617a287-fcdf-41d8-a736-c0b8bb2545bd) | ![Ürünler](https://github.com/user-attachments/assets/8986a5c6-c7cb-446a-bb81-c016a80b73bd) |
 
 | Ürün ekleme | Rezervasyonlar |
 |---|---|
-| ![Ürün ekleme](<img width="%100" src="https://github.com/user-attachments/assets/13b7ec05-2a3f-45ab-ac43-d605cdfbd950" />
-) | ![Rezervasyonlar](<img width="%100" src="https://github.com/user-attachments/assets/8ebfc778-344a-4e62-9b92-f9e77d309f4d" />
-) |
+| ![Ürün ekleme](https://github.com/user-attachments/assets/13b7ec05-2a3f-45ab-ac43-d605cdfbd950) | ![Rezervasyonlar](https://github.com/user-attachments/assets/8ebfc778-344a-4e62-9b92-f9e77d309f4d) |
 
 ## Özellikler
 

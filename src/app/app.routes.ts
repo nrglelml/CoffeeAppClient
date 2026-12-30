@@ -35,6 +35,9 @@ import { AboutUpdate } from '../admin-components/abouts/about-update/about-updat
 import { ContactInfoList } from '../admin-components/contact-infos/contact-info-list/contact-info-list';
 import { ContactInfoCreate } from '../admin-components/contact-infos/contact-info-create/contact-info-create';
 import { ContactInfoUpdate } from '../admin-components/contact-infos/contact-info-update/contact-info-update';
+import { SubscriberList } from '../admin-components/subscribers/subscriber-list/subscriber-list';
+import { ReservationList } from '../admin-components/reservations/reservation-list/reservation-list';
+import { ReservationUpdate } from '../admin-components/reservations/reservation-update/reservation-update';
 
 export const routes: Routes = [
   //UI Routes
@@ -96,6 +99,12 @@ export const routes: Routes = [
       { path: 'contact-infos', component: ContactInfoList },
       { path: 'contact-infos/create', component: ContactInfoCreate },
       { path: 'contact-infos/update', component: ContactInfoUpdate },
+
+
+      { path: 'subscribers', component: SubscriberList },
+
+      { path: 'reservations', component: ReservationList },
+      { path: 'reservations/update', component: ReservationUpdate },
     ],
   },
 ];

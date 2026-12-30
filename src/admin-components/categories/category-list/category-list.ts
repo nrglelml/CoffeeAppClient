@@ -11,7 +11,7 @@ import { getErrorMessage } from '../../../utils/api-error';
   styleUrl: './category-list.css',
   templateUrl: './category-list.html',
 })
-export class CategoryList {
+export class CategoryList implements OnInit {
 
 private categoryService = inject(CategoryService);
 private router = inject(Router);

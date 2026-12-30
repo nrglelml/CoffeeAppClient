@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ContactInfoService } from '../../../services/contact-info-service';
 import { ContactInfo } from '../../../models/contact-info';
@@ -11,7 +11,7 @@ import { getErrorMessage } from '../../../utils/api-error';
   styleUrl: './contact-info-list.css',
   templateUrl: './contact-info-list.html',
 })
-export class ContactInfoList {
+export class ContactInfoList implements OnInit {
 
   private contactService=inject(ContactInfoService)
   private router=inject(Router)

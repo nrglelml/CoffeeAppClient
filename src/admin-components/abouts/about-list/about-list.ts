@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AboutService } from '../../../services/about-service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,7 +12,7 @@ import { About } from '../../../models/about';
   styleUrl: './about-list.css',
   templateUrl: './about-list.html',
 })
-export class AboutList {
+export class AboutList implements OnInit {
 
   private aboutService=inject(AboutService)
   private router=inject(Router)

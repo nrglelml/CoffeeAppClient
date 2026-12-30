@@ -33,7 +33,7 @@ export class ServiceCreate {
       this.errorMessage.set('')
 
        this.serviceService.create(this.createForm.getRawValue()).subscribe({
-        next: ()=>this.router.navigate(['/admin/banners']),
+        next: ()=>this.router.navigate(['/admin/services']),
         error:(err:HttpErrorResponse) =>this.errorMessage.set(getErrorMessage(err))
 
        })

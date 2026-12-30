@@ -1,0 +1,51 @@
+<h3 class="mb-3">Rezervasyonlar</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Ad</th>
+      <th>E-posta</th>
+      <th>Tarih</th>
+      <th>Kişi</th>
+      <th>Durum</th>
+      <th class="text-right">İşlemler</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of reservations(); track item.id) {
+    <tr>
+      <td class="align-middle">{{ $index + 1 }}</td>
+      <td class="align-middle">{{ item.name }}</td>
+      <td class="align-middle">{{ item.email }}</td>
+      <td class="align-middle">{{ item.reservationDate | date: 'dd.MM.yyyy HH:mm' }}</td>
+      <td class="align-middle">{{ item.personCount }}</td>
+      <td class="align-middle">
+        @switch (item.status) {
+        @case (1) {
+        <span class="badge badge-success">Onaylandı</span>
+        }
+        @case (2) {
+        <span class="badge badge-danger">Reddedildi</span>
+        }
+        @default {
+        <span class="badge badge-warning">Bekliyor</span>
+        }
+        }
+      </td>
+      <td class="align-middle text-right text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary mr-2" (click)="goToUpdate(item)">Güncelle</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete(item)">Sil</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="7" class="text-center">Henüz rezervasyon yok.</td>
+    </tr>
+    }
+  </tbody>
+</table>

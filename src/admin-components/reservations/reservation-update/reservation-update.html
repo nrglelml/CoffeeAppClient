@@ -1,0 +1,39 @@
+<h3 class="mb-3">Rezervasyon Güncelle</h3>
+
+@if (errorMessage()) {
+<div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<form [formGroup]="updateForm" (ngSubmit)="update()">
+  <div class="form-group">
+    <label for="status">Durum</label>
+    <select id="status" class="custom-select" formControlName="status">
+      <option [ngValue]="0">Bekliyor</option>
+      <option [ngValue]="1">Onaylandı</option>
+      <option [ngValue]="2">Reddedildi</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="name">Ad</label>
+    <input type="text" id="name" class="form-control" formControlName="name" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="email">E-posta</label>
+    <input type="email" id="email" class="form-control" formControlName="email" maxlength="256" />
+  </div>
+
+  <div class="form-group">
+    <label for="reservationDate">Tarih ve Saat</label>
+    <input type="datetime-local" id="reservationDate" class="form-control" formControlName="reservationDate" />
+  </div>
+
+  <div class="form-group">
+    <label for="personCount">Kişi Sayısı</label>
+    <input type="number" id="personCount" class="form-control" formControlName="personCount" min="1" max="20" />
+  </div>
+
+  <button type="submit" class="btn btn-primary mr-2" [disabled]="updateForm.invalid">Güncelle</button>
+  <a routerLink="/admin/reservations" class="btn btn-outline-secondary">İptal</a>
+</form>

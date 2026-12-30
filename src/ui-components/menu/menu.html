@@ -12,7 +12,7 @@
         <div class="row align-items-center mb-5">
           <div class="col-4 col-sm-3">
             <img class="w-100 rounded-circle mb-3 mb-sm-0" [src]="item.imageUrl" [alt]="item.name" />
-            <h5 class="menu-price">{{ item.price | currency: 'USD' : 'symbol' : (item.price % 1 === 0 ? '1.0-0' :
+            <h5 class="menu-price">{{ item.price | currency: 'TRY' : 'symbol' : (item.price % 1 === 0 ? '1.0-0' :
               '1.2-2') }}</h5>
           </div>
           <div class="col-8 col-sm-9">
